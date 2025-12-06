@@ -1,4 +1,5 @@
 from django.apps import AppConfig
+from flask import Flask, render_template, request
 
 
 class NotificationSystemConfig(AppConfig):

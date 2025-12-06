@@ -1,0 +1,17 @@
+<nav class="navbar">
+    <h1>Assignment Tracker</h1>
+
+    <ul>
+        <li><a href="/dashboard/">Dashboard</a></li>
+        <li><a href="/assignments/">Assignments</a></li>
+        <li><a href="/notifications/">Notifications</a></li>
+
+        {% if user.is_authenticated %}
+        <li><form method="POST" action="{% url 'logout' %}">{% csrf_token %}
+            <button type="submit">Logout</button>
+        </form></li>
+        {% else %}
+        <li><a href="/login/">Login</a></li>
+        {% endif %}
+    </ul>
+</nav>

@@ -30,6 +30,7 @@
         <strong>{{ a.title }}</strong> {% if a.course %}<em>({{ a.course }})</em>{% endif %}
         <div class="muted">Due: {{ a.deadline|date:"M j, Y, g:i a" }} • Status: {{ a.get_status_display }}</div>
         <div class="actions">
+          <a href="{% url 'set_reminder' a.pk %}">Set Reminder</a> |
           <a href="{{ a.pk }}/edit/">Edit</a> |
           <form method="POST" action="{{ a.pk }}/delete/" style="display:inline">{% csrf_token %}<button class="btn-link" type="submit">Delete</button></form>
         </div>

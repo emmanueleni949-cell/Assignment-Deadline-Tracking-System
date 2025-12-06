@@ -4,6 +4,8 @@ from django.shortcuts import render, redirect
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from Assignment.models import Assignment
+from notification_system.models import Reminder
+
 
 
 def register(request):
@@ -62,9 +64,19 @@ def logout_view(request):
 # --- Dashboard (requires login) ---
 @login_required(login_url="login")
 def dashboard(request):
-    """Display the dashboard with a quick list of upcoming assignments."""
-    if not request.user.is_authenticated:
-        return redirect('login')
-   
-    assignments = Assignment.objects.filter(created_by=request.user).order_by('deadline')[:5]
-    return render(request, "Users/dashboard.html", {'assignments': assignments})
+    """Display the dashboard with assignments and notifications."""
+    
+    # Get the user's assignments
+    assignments = Assignment.objects.filter(
+        created_by=request.user
+    ).order_by('deadline')[:5]
+
+    # Get the user's reminders
+    reminders = Reminder.objects.filter(
+        user=request.user
+    ).order_by('-reminder_time')[:5]
+
+    return render(request, "Users/dashboard.html", {
+        'assignments': assignments,
+        'reminders': reminders,
+    })

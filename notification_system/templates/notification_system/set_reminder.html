@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block styles %}
+    <link rel="stylesheet" href="{% static 'css/set_reminder.css' %}">
+{% endblock %}
+
+{% block title %}Set Reminder{% endblock %}
+
+{% block content %}
+
+<h2>Set Reminder for "{{ assignment.title }}"</h2>
+
+<form method="POST">
+    {% csrf_token %}
+    <label>Reminder Date:</label>
+    <input type="datetime-local" name="reminder_time" required>
+
+    <button type="submit">Set Reminder</button>
+</form>
+
+{% endblock %}

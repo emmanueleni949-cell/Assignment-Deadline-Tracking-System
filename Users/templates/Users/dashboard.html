@@ -26,6 +26,19 @@
                 <p class="muted">No upcoming assignments. <a href="../assignments/add/">Add one</a></p>
                 {% endif %}
             </div>
+            <h2>Reminders</h2>
+<ul>
+    {% for reminder in reminders %}
+        <li>
+            <strong>{{ reminder.subject }}</strong><br>
+            <small>Reminder time: {{ reminder.reminder_time }}</small>
+        </li>
+    {% empty %}
+        <p>No reminders yet.</p>
+    {% endfor %}
+</ul>
+
+            
         </section>
 
 
